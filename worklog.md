@@ -74,3 +74,17 @@ Work Log:
 
 Stage Summary:
 - VELOCITY platform COMPLETE and browser-verified. AAA glassmorphism racing launcher experience live on `/`.
+
+---
+Task ID: 18
+Agent: orchestrator
+Task: Replace hero screenshot with autoplaying looping video (no play button interface)
+
+Work Log:
+- Copied uploaded /home/z/my-project/upload/jxjqm0.mp4 -> /home/z/my-project/public/hero-car.mp4 (9.6MB).
+- In hero-section.tsx, replaced the <img src="/hero-car.png"> with a <video> element: src="/hero-car.mp4", poster="/hero-car.png", autoPlay + loop + muted + playsInline + preload="auto", NO controls attribute (so no play button interface). object-cover, same rounded-[22px] frame + scan line + HUD overlays preserved.
+- Agent Browser verification: video state = {paused:false, loop:true, muted:true, autoplay:true, controls:false, currentTime:12.1/67.3, readyState:4, videoWidth:736}. VLM confirmed a cinematic red car racing on a wet bridge is rendering with no play buttons/controls. No console errors.
+- Lint clean.
+
+Stage Summary:
+- Hero now shows an autoplaying, looping, muted cinematic video in place of the screenshot — no play button interface. Verified end-to-end.

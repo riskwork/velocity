@@ -179,13 +179,18 @@ export function HeroSection() {
               className="relative aspect-[16/10] w-full overflow-hidden rounded-[28px] glass p-2"
             >
               <div className="relative h-full w-full overflow-hidden rounded-[22px]">
-                <img
-                  src="/hero-car.png"
-                  alt="VELOCITY hypercar in a cinematic neon showroom"
+                <video
+                  src="/hero-car.mp4"
+                  poster="/hero-car.png"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  aria-label="VELOCITY hypercar cinematic showcase"
                   className="h-full w-full object-cover"
-                  loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-tr from-black/60 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/55 via-transparent to-transparent" />
                 {/* scan line */}
                 <div className="pointer-events-none absolute inset-0 overflow-hidden">
                   <div className="absolute inset-x-0 h-24 bg-gradient-to-b from-cyan/10 to-transparent" style={{ animation: "scan 6s linear infinite" }} />
