@@ -19,6 +19,7 @@ type Item = {
 const ITEMS: Item[] = [
   {
     src: "/hero-car.png",
+    video: "/gallery/apex-gt.mp4",
     title: "Apex GT — Neon Showroom",
     tag: "Cinematic",
     category: "Circuits",

@@ -163,3 +163,18 @@ Work Log:
 
 Stage Summary:
 - The "Cockpit Telemetry POV" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface. All 6 user-uploaded videos are now live on the site (hero + 5 gallery tiles). The only remaining static-image gallery tile is "Apex GT — Neon Showroom" (the large featured tile using hero-car.png). Verified end-to-end.
+
+---
+Task ID: 24
+Agent: orchestrator
+Task: Replace gallery screenshot (Apex GT — Neon Showroom, the large featured tile) with autoplaying looping video (no play button interface)
+
+Work Log:
+- Reference image (pasted_image_1783501479771.png) analyzed via VLM. Target identified as the "Apex GT — Neon Showroom" tile (CINEMATIC tag, 1:24 duration, 2.1M views, silver sports car in neon showroom, uses /hero-car.png). 1st gallery item, the large featured tile (md:col-span-2 md:row-span-2). This was the last remaining static-image gallery tile.
+- Copied /home/z/my-project/upload/mzfjc4.mp4 -> /home/z/my-project/public/gallery/apex-gt.mp4 (2.6MB).
+- portfolio-section.tsx: the Apex GT item now has `video: "/gallery/apex-gt.mp4"` (poster remains hero-car.png). Existing video-branch render logic handles it: <video autoPlay loop muted playsInline preload="auto" poster=...> with NO controls, hover-play overlay suppressed for video items.
+- Agent Browser verification: apex-gt video state = {tile:"Apex GT — Neon Showroom", paused:false, loop:true, muted:true, autoplay:true, controls:false, currentTime looped 15.5 -> ~8 -> 10.1 (continuous loop confirmed), duration:15.7, readyState:4}. All 7 site videos verified (hero-car.mp4 + 6 gallery: apex-gt, neo-tokyo, cockpit-pov, mountain-pass, data-stream, rain-sector) — loop:true, controls:false. Hero resumes playing when scrolled into view. No console errors.
+- Lint clean.
+
+Stage Summary:
+- The "Apex GT — Neon Showroom" featured tile now autoplays the uploaded video on a continuous loop with no play button interface. ALL 7 videos are now live on the site (hero + ALL 6 gallery tiles — no static-image tiles remain in the gallery). The entire portfolio/gallery is now a fully cinematic, all-video showcase. Verified end-to-end.
