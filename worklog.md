@@ -148,3 +148,18 @@ Work Log:
 
 Stage Summary:
 - The "Neo Tokyo Night Run" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface. All 5 user-uploaded videos are now live on the site (hero + 4 gallery tiles). Verified end-to-end.
+
+---
+Task ID: 23
+Agent: orchestrator
+Task: Replace gallery screenshot (Cockpit Telemetry POV) with autoplaying looping video (no play button interface)
+
+Work Log:
+- Reference image (pasted_image_1783496750440.png) analyzed via VLM. Target identified as the "Cockpit Telemetry POV" tile (ONBOARD tag, 2:05 duration, 640K views, car cockpit interior w/ glowing dashboard, uses /gallery/cockpit.png). 3rd gallery item.
+- Copied /home/z/my-project/upload/5v5cun.mp4 -> /home/z/my-project/public/gallery/cockpit-pov.mp4 (6.9MB).
+- portfolio-section.tsx: added `video: "/gallery/cockpit-pov.mp4"` to ONLY the Cockpit Telemetry POV item (poster remains cockpit.png). Existing video-branch render logic handles it: <video autoPlay loop muted playsInline preload="auto" poster=...> with NO controls, hover-play overlay suppressed for video items.
+- Agent Browser verification: cockpit-pov video state = {tile:"Cockpit Telemetry POV", paused:false, loop:true, muted:true, autoplay:true, controls:false, currentTime 21.02 -> 22.95 over 2s, duration:23.6, readyState:4}. All 6 site videos verified (hero-car.mp4, neo-tokyo.mp4, cockpit-pov.mp4, mountain-pass.mp4, data-stream.mp4, rain-sector.mp4) — loop:true, muted:true, controls:false. Hero resumes playing when scrolled into view. No console errors.
+- Lint clean.
+
+Stage Summary:
+- The "Cockpit Telemetry POV" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface. All 6 user-uploaded videos are now live on the site (hero + 5 gallery tiles). The only remaining static-image gallery tile is "Apex GT — Neon Showroom" (the large featured tile using hero-car.png). Verified end-to-end.

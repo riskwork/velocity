@@ -38,6 +38,7 @@ const ITEMS: Item[] = [
   },
   {
     src: "/gallery/cockpit.png",
+    video: "/gallery/cockpit-pov.mp4",
     title: "Cockpit Telemetry POV",
     tag: "Onboard",
     category: "Cockpit",
