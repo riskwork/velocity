@@ -7,6 +7,7 @@ import { SectionHeading } from "./ui/section-heading";
 
 type Item = {
   src: string;
+  video?: string;
   title: string;
   tag: string;
   category: "Circuits" | "Cockpit" | "Tech" | "Open World";
@@ -45,6 +46,7 @@ const ITEMS: Item[] = [
   },
   {
     src: "/gallery/mountain-pass.png",
+    video: "/gallery/mountain-pass.mp4",
     title: "Alpine Pass at Dusk",
     tag: "Cinematic",
     category: "Open World",
@@ -138,20 +140,36 @@ export function PortfolioSection() {
                   "group relative overflow-hidden rounded-3xl glass " + item.span
                 }
               >
-                <img
-                  src={item.src}
-                  alt={item.title}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
+                {item.video ? (
+                  <video
+                    src={item.video}
+                    poster={item.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="auto"
+                    aria-label={item.title}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
-                {/* hover play */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="grid h-14 w-14 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-md">
-                    <Play className="h-5 w-5 fill-current text-white" />
-                  </span>
-                </div>
+                {/* hover play (image items only) */}
+                {!item.video && (
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="grid h-14 w-14 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-md">
+                      <Play className="h-5 w-5 fill-current text-white" />
+                    </span>
+                  </div>
+                )}
 
                 {/* meta */}
                 <div className="absolute left-4 right-4 top-4 flex items-center justify-between">

@@ -88,3 +88,18 @@ Work Log:
 
 Stage Summary:
 - Hero now shows an autoplaying, looping, muted cinematic video in place of the screenshot — no play button interface. Verified end-to-end.
+
+---
+Task ID: 19
+Agent: orchestrator
+Task: Replace gallery screenshot (Alpine Pass at Dusk) with autoplaying looping video (no play button interface)
+
+Work Log:
+- Reference image (pasted_image_1783488800264.png) analyzed via VLM: identified the target as the "Alpine Pass at Dusk" gallery tile (silver car on mountain road = /gallery/mountain-pass.png in Portfolio section).
+- Copied /home/z/my-project/upload/l829zh.mp4 -> /home/z/my-project/public/gallery/mountain-pass.mp4 (3.1MB).
+- portfolio-section.tsx: added optional `video?: string` field to Item type; set the Alpine Pass item to `video: "/gallery/mountain-pass.mp4"` (poster = mountain-pass.png). Render logic now branches: if item.video, render <video autoPlay loop muted playsInline preload="auto" poster=... > with NO controls; else render <img>. The hover-play overlay is suppressed for video items (since the video is already playing, a play button would be misleading). All other tile overlays (gradient, tag chip, duration, title, views, hover-zoom) preserved.
+- Agent Browser verification: gallery video element state = {src: mountain-pass.mp4, paused:false, loop:true, muted:true, autoplay:true, controls:false, currentTime advancing 8.28->10.37 over 2s, duration:11.7, readyState:4, 720x1280}. VLM confirmed a Mercedes car frame is rendering (different from the silver-hypercar poster => video is playing, not the static image). No console errors. No play button/controls visible.
+- Lint clean.
+
+Stage Summary:
+- The "Alpine Pass at Dusk" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface, replacing the previous screenshot photo. Verified end-to-end.
