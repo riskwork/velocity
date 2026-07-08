@@ -65,6 +65,7 @@ const ITEMS: Item[] = [
   },
   {
     src: "/gallery/city-race.png",
+    video: "/gallery/rain-sector.mp4",
     title: "Rain Sector Analysis",
     tag: "Tech",
     category: "Tech",

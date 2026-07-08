@@ -103,3 +103,18 @@ Work Log:
 
 Stage Summary:
 - The "Alpine Pass at Dusk" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface, replacing the previous screenshot photo. Verified end-to-end.
+
+---
+Task ID: 20
+Agent: orchestrator
+Task: Replace gallery screenshot (Rain Sector Analysis) with autoplaying looping video (no play button interface)
+
+Work Log:
+- Reference image (pasted_image_1783489152325.png) analyzed via VLM and cross-compared with a live screenshot of the current portfolio section. Target identified as the "Rain Sector Analysis" tile (TECH tag, 2:30 duration, 510K views, neon cityscape w/ red-accented car, uses /gallery/city-race.png). This is the 6th/last gallery item. Note: "Neo Tokyo Night Run" (2nd tile) also uses city-race.png but was NOT the target — only Rain Sector Analysis was replaced.
+- Copied /home/z/my-project/upload/lfti66.mp4 -> /home/z/my-project/public/gallery/rain-sector.mp4 (1.9MB). Used a unique filename to avoid collision with the other city-race tile.
+- portfolio-section.tsx: added `video: "/gallery/rain-sector.mp4"` to ONLY the Rain Sector Analysis item (poster remains city-race.png). The existing video-branch render logic (added in Task 19) handles it: <video autoPlay loop muted playsInline preload="auto" poster=...> with NO controls, hover-play overlay suppressed for video items.
+- Agent Browser verification: rain-sector video state = {paused:false, loop:true, muted:true, autoplay:true, controls:false, currentTime 16.09->18.14 over 2s, duration:60.8, readyState:4}. Tile title confirmed "Rain Sector Analysis". All 3 site videos (hero-car.mp4, mountain-pass.mp4, rain-sector.mp4) verified playing with loop:true, muted:true, controls:false. No console errors.
+- Lint clean.
+
+Stage Summary:
+- The "Rain Sector Analysis" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface. All 3 user-uploaded videos are now live on the site (hero + 2 gallery tiles). Verified end-to-end.
