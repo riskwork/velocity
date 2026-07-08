@@ -118,3 +118,18 @@ Work Log:
 
 Stage Summary:
 - The "Rain Sector Analysis" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface. All 3 user-uploaded videos are now live on the site (hero + 2 gallery tiles). Verified end-to-end.
+
+---
+Task ID: 21
+Agent: orchestrator
+Task: Replace gallery screenshot (Data Stream — Live HUD) with autoplaying looping video (no play button interface)
+
+Work Log:
+- Reference image (pasted_image_1783491671782.png) analyzed via VLM. Target identified as the "Data Stream — Live HUD" tile (TECH tag, 0:48 duration, 320K views, blue circuit-board pattern, uses /gallery/tech-grid.png). 5th gallery item.
+- Copied /home/z/my-project/upload/eidvhg.mp4 -> /home/z/my-project/public/gallery/data-stream.mp4 (5.2MB).
+- portfolio-section.tsx: added `video: "/gallery/data-stream.mp4"` to ONLY the Data Stream — Live HUD item (poster remains tech-grid.png). Existing video-branch render logic handles it: <video autoPlay loop muted playsInline preload="auto" poster=...> with NO controls, hover-play overlay suppressed for video items.
+- Agent Browser verification: data-stream video state = {tile:"Data Stream — Live HUD", paused:false, loop:true, muted:true, autoplay:true, controls:false, currentTime 19.54 -> looped back to 0.93 (proves continuous loop), duration:20.6, readyState:4}. All 4 site videos verified (hero-car.mp4, mountain-pass.mp4, data-stream.mp4, rain-sector.mp4) — loop:true, muted:true, controls:false. Hero resumes playing when scrolled into view. No console errors.
+- Lint clean.
+
+Stage Summary:
+- The "Data Stream — Live HUD" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface. All 4 user-uploaded videos are now live on the site (hero + 3 gallery tiles). Verified end-to-end.

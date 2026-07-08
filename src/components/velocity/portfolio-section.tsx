@@ -56,6 +56,7 @@ const ITEMS: Item[] = [
   },
   {
     src: "/gallery/tech-grid.png",
+    video: "/gallery/data-stream.mp4",
     title: "Data Stream — Live HUD",
     tag: "Tech",
     category: "Tech",
