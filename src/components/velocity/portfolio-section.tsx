@@ -28,6 +28,7 @@ const ITEMS: Item[] = [
   },
   {
     src: "/gallery/city-race.png",
+    video: "/gallery/neo-tokyo.mp4",
     title: "Neo Tokyo Night Run",
     tag: "Highlights",
     category: "Open World",

@@ -133,3 +133,18 @@ Work Log:
 
 Stage Summary:
 - The "Data Stream — Live HUD" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface. All 4 user-uploaded videos are now live on the site (hero + 3 gallery tiles). Verified end-to-end.
+
+---
+Task ID: 22
+Agent: orchestrator
+Task: Replace gallery screenshot (Neo Tokyo Night Run) with autoplaying looping video (no play button interface)
+
+Work Log:
+- Reference image (pasted_image_1783492650660.png) analyzed via VLM. Target identified as the "Neo Tokyo Night Run" tile (HIGHLIGHTS tag, 3:48 duration, 880K views, neon cityscape w/ red-accented car, uses /gallery/city-race.png). 2nd gallery item. Note: "Rain Sector Analysis" (6th item) also uses city-race.png but was NOT the target — used a unique filename neo-tokyo.mp4 to avoid collision; only Neo Tokyo Night Run was replaced.
+- Copied /home/z/my-project/upload/stm6pa.mp4 -> /home/z/my-project/public/gallery/neo-tokyo.mp4 (17.6MB).
+- portfolio-section.tsx: added `video: "/gallery/neo-tokyo.mp4"` to ONLY the Neo Tokyo Night Run item (poster remains city-race.png). Existing video-branch render logic handles it: <video autoPlay loop muted playsInline preload="auto" poster=...> with NO controls, hover-play overlay suppressed for video items.
+- Agent Browser verification: neo-tokyo video state = {tile:"Neo Tokyo Night Run", paused:false, loop:true, muted:true, autoplay:true, controls:false, currentTime 16.63 -> 18.66 over 2s, duration:83.7, readyState:4}. All 5 site videos verified (hero-car.mp4, neo-tokyo.mp4, mountain-pass.mp4, data-stream.mp4, rain-sector.mp4) — loop:true, muted:true, controls:false. Hero resumes playing when scrolled into view. No console errors.
+- Lint clean.
+
+Stage Summary:
+- The "Neo Tokyo Night Run" portfolio tile now autoplays the uploaded video on a continuous loop with no play button interface. All 5 user-uploaded videos are now live on the site (hero + 4 gallery tiles). Verified end-to-end.
